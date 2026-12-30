@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#3e101e">
+  <title>#himanish · RSVP organizer</title>
+  <link rel="stylesheet" href="../organizer.css?v=footer-credit">
+  <script src="../organizer.js?v=private-link" defer></script>
+</head>
+<body data-organizer-backend="https://himanish-wedding-2027.golden-cup-2151.chatgpt.site">
+  <main>
+    <header>
+      <p class="wordmark">#himanish</p>
+      <h1>RSVP organizer</h1>
+      <div class="actions" id="organizer-actions" hidden>
+        <button id="refresh" type="button">Refresh replies</button>
+        <button id="download-csv" type="button">Download CSV</button>
+        <button id="pages-lock" type="button">Lock dashboard</button>
+      </div>
+    </header>
+    <p id="loading-status" role="status">Loading replies…</p>
+    <form class="dashboard-unlock" id="dashboard-unlock" method="post" hidden>
+      <label for="private-dashboard-link">Private dashboard link</label>
+      <div class="actions">
+        <input id="private-dashboard-link" type="password" autocomplete="off" spellcheck="false" required>
+        <button type="submit">Open dashboard</button>
+      </div>
+    </form>
+    <noscript><p>Enable JavaScript to view the dashboard.</p></noscript>
+    <div id="rsvp-dashboard" hidden>
+      <section aria-labelledby="headcount-title">
+        <h2 id="headcount-title">Headcount</h2>
+        <dl class="counts" id="rsvp-totals"></dl>
+        <dl class="counts" id="event-totals"></dl>
+        <p class="note">The latest reply per phone number counts. Each selected event gets the party size from that reply.</p>
+      </section>
+      <section aria-labelledby="guest-title">
+        <h2 id="guest-title">Guest replies</h2>
+        <div class="filters">
+          <label>Search guests
+            <input type="search" id="guest-search" placeholder="Name or phone number">
+          </label>
+          <label>Attendance
+            <select id="attendance-filter"><option value="">All replies</option><option value="yes">Attending</option><option value="no">Declined</option></select>
+          </label>
+          <label>Event
+            <select id="event-filter"><option value="">All events</option></select>
+          </label>
+        </div>
+        <p class="note" id="guest-count" role="status"></p>
+        <div class="table-view" id="guest-table-view" tabindex="0" role="region" aria-label="Guest replies table">
+          <table>
+            <thead>
+              <tr><th scope="col">Guest</th><th scope="col">RSVP</th><th scope="col">Party size</th><th scope="col">Events</th><th scope="col">Replied at (IST)</th></tr>
+            </thead>
+            <tbody id="guest-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="organizer-credit">Made with <span role="img" aria-label="love">♥</span> by @smirksheeesh</footer>
+</body>
+</html>
